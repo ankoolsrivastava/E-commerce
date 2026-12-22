@@ -20,4 +20,9 @@ public class UserController {
     public ResponseEntity<Users> register (@RequestBody Users user) {
         return new ResponseEntity<>(myUserService.register(user),HttpStatus.OK );
     }
+
+    @PostMapping("/login")
+    public String login (@RequestBody Users user) {
+        return myUserService.verify(user);
+    }
 }
