@@ -36,7 +36,7 @@ public class MyUserService {
     public String verify(Users user) {
         Authentication authentication=authManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
         if(authentication.isAuthenticated())
-            return jwtTokenService.generateToken();
+            return jwtTokenService.generateToken(user.getUsername());
         return "fail";
     }
 }
