@@ -78,10 +78,11 @@ public class SecurityConfig {
                          .hasAnyRole("USER", "ADMIN")
                          .anyRequest().authenticated()
                  )
+                 .oauth2Login(Customizer.withDefaults())
 //                .formLogin(Customizer.withDefaults())  ---> login form when register removed for postman
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session ->
-                    session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                    session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
